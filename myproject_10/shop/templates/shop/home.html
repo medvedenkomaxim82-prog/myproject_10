@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин товарів</title>
+    <link rel="stylesheet" href="{% static 'shop/styles.css' %}">
+</head>
+<body>
+    <h1>Список товарів</h1>
+
+    <div class="container">
+        <div class="left">
+            <h2>Усі товари</h2>
+            {% for p in products %}
+                <div class="product">
+                    <h3>{{ p.name }}</h3>
+                    <p>{{ p.description }}</p>
+                    <p><b>Ціна:</b> {{ p.price }} грн</p>
+                </div>
+            {% empty %}
+                <p>Немає товарів</p>
+            {% endfor %}
+        </div>
+
+        <div class="right">
+            <h2>Нові товари</h2>
+            {% for p in new_products %}
+                <div class="product new">
+                    <h3>{{ p.name }}</h3>
+                    <p>{{ p.description }}</p>
+                </div>
+            {% empty %}
+                <p>Немає нових товарів</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="{% url 'add_product' %}" class="add-link">➕ Додати товар</a>
+</body>
+</html>
